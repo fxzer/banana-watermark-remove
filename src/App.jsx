@@ -6,6 +6,17 @@ import { getWobblyRadius, APP_MODES, QUEUE_STATUS } from './constants';
 import { loadMasks, selectMask, detectWatermark, reverseAlphaBlend } from './utils/maskUtils';
 import { loadImage, downloadFile } from './utils/imageUtils';
 
+const generateUUID = () => {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    const r = Math.random() * 16 | 0;
+    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+};
+
 export default function App() {
   // ===== Masks State =====
   const [masks, setMasks] = useState(new Map());
@@ -81,7 +92,7 @@ export default function App() {
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files.length > 0) {
       const newItems = Array.from(e.target.files).map(file => ({
-        id: crypto.randomUUID(),
+        id: generateUUID(),
         file,
         name: file.name,
         originalSrc: URL.createObjectURL(file),
@@ -111,7 +122,7 @@ export default function App() {
     
     if (files.length > 0) {
       const newItems = files.map(file => ({
-        id: crypto.randomUUID(),
+        id: generateUUID(),
         file,
         name: file.name,
         originalSrc: URL.createObjectURL(file),
